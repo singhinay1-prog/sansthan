@@ -547,7 +547,7 @@ function sacc(){const m=ph(V('xm')),pw=V('xw');if(m.length<4||pw.length<4)return
 /* ===== टेस्ट (Quiz Generator) — प्रिंसिपल व टीचर ===== */
 Object.assign(IC,{tst:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/>'});
 function qzHtml(){const b=atob(document.getElementById('qzsrc').textContent.trim());return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}
-function tst(){return `<div class="c"><b>${ic('tst',20)} टेस्ट</b><div class="m" style="margin:4px 0 6px">MCQ टेस्ट बनाएं, बच्चों को भेजें और रिज़ल्ट देखें</div><button class="p b" onclick="qzOpen()">📝 टेस्ट बनाएं / रिज़ल्ट देखें</button><button class="a b" onclick="tsend()">📤 टेस्ट भेजें (क्लास / अन्य)</button></div>`}
+function tst(){return `<div class="c"><b>📄 उत्तर पुस्तिका (कॉपी)</b><div class="m" style="margin:4px 0 6px">क्लास चुनते ही बच्चों के नाम और फोटो अपने-आप आ जाते हैं। पूरी क्लास की कॉपी एक साथ PDF/प्रिंट करें</div><button class="p b" onclick="cmOpen()">📄 कॉपी बनाएं</button></div><div class="c"><b>${ic('tst',20)} टेस्ट</b><div class="m" style="margin:4px 0 6px">MCQ टेस्ट बनाएं, बच्चों को भेजें और रिज़ल्ट देखें</div><button class="p b" onclick="qzOpen()">📝 टेस्ट बनाएं / रिज़ल्ट देखें</button><button class="a b" onclick="tsend()">📤 टेस्ट भेजें (क्लास / अन्य)</button></div>`}
 function qzKey(){return 'T|'+((CR&&CR.tk)||'')}
 function qzOpen(){if(!API)return toast('सर्वर अभी जुड़ा नहीं है');if(!CR||!CR.tk)return toast('टेस्ट के लिए संस्थान के लॉगिन से खोलें');let o=document.getElementById('qzov');if(!o){o=document.createElement('div');o.id='qzov';o.style.cssText='position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column';o.innerHTML='<div style="background:var(--pri);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:3px solid var(--acc)"><b>📝 टेस्ट</b><button class="s" onclick="qzClose()">← वापस</button></div><iframe id="qzfr" style="flex:1;border:0;width:100%;background:#fff"></iframe>';document.body.appendChild(o);const f=o.querySelector('iframe');f.onload=qzFill;f.srcdoc=qzHtml()}o.style.display='flex';document.body.style.overflow='hidden'}
 function qzClose(){const o=document.getElementById('qzov');if(o)o.style.display='none';document.body.style.overflow=''}
@@ -579,6 +579,20 @@ function tsend(){const l=qtl().slice().reverse(),cs=CLS();if(TS.t&&!l.some(x=>x.
 function tsAdd(){tsSync();const n=V('xn'),m=ph(V('xm'));if(!n||m.length!=10)return toast('नाम और 10 अंक का मोबाइल भरें');(D.xo=D.xo||[]).push({name:n,mob:m,note:V('xt')});save();tsend()}
 async function tsDel(i){tsSync();if(await ask('हटाएं?')){D.xo.splice(+i,1);save();tsend()}}
 (function(){const o=out;out=function(){qzKill();return o.apply(this,arguments)}})();
+/* ===== कॉपी (उत्तर पुस्तिका निर्माता) — copy.html ===== */
+const CMV='20261216g';
+const cmPh=s=>s.pid?`https://drive.google.com/thumbnail?id=${s.pid}&sz=w400`:(s.ph||s.pt||'');
+function cmOpen(){if(!D)return toast('पहले संस्थान खोलें');let o=document.getElementById('cmov');
+if(!o){o=document.createElement('div');o.id='cmov';o.style.cssText='position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column';
+o.innerHTML='<div style="background:var(--pri);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:3px solid var(--acc)"><b>📄 उत्तर पुस्तिका</b><span><button class="s" style="background:#fff;color:var(--pri)" onclick="cmSolo()">↗ अलग टैब</button> <button class="s" style="background:#fff;color:var(--pri)" onclick="cmClose()">← वापस</button></span></div><iframe id="cmfr" style="flex:1;border:0;width:100%;background:#fff"></iframe>';
+document.body.appendChild(o);const f=o.querySelector('iframe');f.onload=cmFill;f.src='copy.html?emb=1&v='+CMV}
+else{o.style.display='flex';cmFill()}document.body.style.overflow='hidden'}
+function cmFill(){try{const w=document.getElementById('cmfr').contentWindow;if(!w||!w.smSync)return;
+const P=CLS().map(c=>({key:String(c),name:/^\d+$/.test(String(c))?'कक्षा '+c:String(c),students:cls(c).map(s=>({id:s.id,name:s.name,fa:s.fa||'',photo:cmPh(s),alt:s.ph||s.pt||''}))})).filter(x=>x.students.length);w.smSync({classes:P})}catch(e){}}
+function cmClose(){const o=document.getElementById('cmov');if(o)o.style.display='none';document.body.style.overflow=''}
+function cmKill(){const o=document.getElementById('cmov');if(o)o.remove();document.body.style.overflow=''}
+function cmSolo(){window.open('copy.html?v='+CMV,'_blank')}
+(function(){const o=out;out=function(){cmKill();return o.apply(this,arguments)}})();
 </script>
 </body></html>
 
