@@ -580,7 +580,7 @@ function tsAdd(){tsSync();const n=V('xn'),m=ph(V('xm'));if(!n||m.length!=10)retu
 async function tsDel(i){tsSync();if(await ask('हटाएं?')){D.xo.splice(+i,1);save();tsend()}}
 (function(){const o=out;out=function(){qzKill();return o.apply(this,arguments)}})();
 /* ===== कॉपी (उत्तर पुस्तिका निर्माता) — copy.html ===== */
-const CMV='20261216g';
+const CMV='20261216h';
 const cmPh=s=>s.pid?`https://drive.google.com/thumbnail?id=${s.pid}&sz=w400`:(s.ph||s.pt||'');
 function cmOpen(){if(!D)return toast('पहले संस्थान खोलें');let o=document.getElementById('cmov');
 if(!o){o=document.createElement('div');o.id='cmov';o.style.cssText='position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column';
@@ -588,7 +588,7 @@ o.innerHTML='<div style="background:var(--pri);color:#fff;display:flex;justify-c
 document.body.appendChild(o);const f=o.querySelector('iframe');f.onload=cmFill;f.src='copy.html?emb=1&v='+CMV}
 else{o.style.display='flex';cmFill()}document.body.style.overflow='hidden'}
 function cmFill(){try{const w=document.getElementById('cmfr').contentWindow;if(!w||!w.smSync)return;
-const P=CLS().map(c=>({key:String(c),name:/^\d+$/.test(String(c))?'कक्षा '+c:String(c),students:cls(c).map(s=>({id:s.id,name:s.name,fa:s.fa||'',photo:cmPh(s),alt:s.ph||s.pt||''}))})).filter(x=>x.students.length);w.smSync({classes:P})}catch(e){}}
+const P=CLS().map(c=>({key:String(c),name:/^\d+$/.test(String(c))?'कक्षा '+c:String(c),students:cls(c).map(s=>({id:s.id,name:s.name,fa:s.fa||'',photo:cmPh(s),alt:s.ph||s.pt||''}))})).filter(x=>x.students.length);w.smSync({classes:P,inst:D.inst||''})}catch(e){}}
 function cmClose(){const o=document.getElementById('cmov');if(o)o.style.display='none';document.body.style.overflow=''}
 function cmKill(){const o=document.getElementById('cmov');if(o)o.remove();document.body.style.overflow=''}
 function cmSolo(){window.open('copy.html?v='+CMV,'_blank')}
