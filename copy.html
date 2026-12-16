@@ -79,7 +79,7 @@ h+=B(25,280,350,78)+T(32,300,'3) प्रश्न पत्र कोड (Writ
 h+=T(25,396,'4) लेखक उपलब्ध कराया गया',19,{c:R,w:190})+T(70,416,'( Tick (✓) करें)',15,{c:'#000'})+B(220,378,80,38)+T(260,404,'हाँ (Yes)',16,C)+B(305,378,72,38)+T(341,404,'नहीं (No)',16,C);
 h+=T(25,444,'5) परीक्षा की तिथि :',19,{c:R})+T(225,444,dmy(s.date),19)+T(25,476,'6) पाली :',19,{c:R})+T(125,476,s.pali||'',19)+T(25,508,'7) विषय :',19,{c:R})+T(125,508,s.sub||'',19,{w:240})+T(25,540,'8) विषय कोड :',19,{c:R})+T(175,540,s.sc||'',19);
 h+=B(28,553,350,82)+T(203,586,'कृपया इस बॉक्स में कुछ नहीं लिखें',19,{...C,w:320})+T(203,607,'(Please Do not write in this box)',13,C);
-h+=B(33,645,347,120,'none','#000')+T(206,664,'GYAN ACADEMY - Marks Posting Personnel',15,{a:'middle',b:0,w:330})+L(33,672,380,672)+L(130,672,130,765)+L(33,722,380,722)+T(40,695,'FULL',14,{c:'#000'})+T(40,712,'SIGNATURE',14)+T(40,748,'CODE',14);
+h+=B(33,645,347,120,'none','#000')+T(206,664,(n.name?n.name+' - ':'')+'Marks Posting Personnel',15,{a:'middle',b:0,w:330})+L(33,672,380,672)+L(130,672,130,765)+L(33,722,380,722)+T(40,695,'FULL',14,{c:'#000'})+T(40,712,'SIGNATURE',14)+T(40,748,'CODE',14);
 h+=T(66,795,'परीक्षार्थी उपर्युक्त निर्देशों को ध्यान से जरूर पढ़ें!',15,{c:R,w:300});
 // बीच का भाग
 h+=B(405,17,47,34)+T(428,31,'ANSWER',10,C)+T(428,44,'SHEET',10,C)+B(820,17,62,34)+T(851,31,'ANSWER',10,C)+T(851,44,'SHEET',10,C);
@@ -133,7 +133,7 @@ h+=B(20,874,84,32,'none','#888'); // पेज नंबर की खाली 
 return svg(h)}
 const page3=()=>page2(1);
 
-const I=[['name','संस्था का नाम','GYAN ACADEMY JAMUI'],['tag','टैगलाइन','आपके उज्ज्वल भविष्य के लिए'],['exam','परीक्षा का नाम','वार्षिक मूल्यांकन परीक्षा'],['addr','पता','Offline Center: Bithlapur, Jamui'],['insta','इंस्टाग्राम','@gyanacademyjamui'],['yt','यूट्यूब','Gyan Academy Jamui'],['board','दूसरे पृष्ठ का शीर्षक','BSEB'],['dist','जिला (उपस्थिति पत्रक में)','JAMUI']];
+const OD={name:'GYAN ACADEMY JAMUI',tag:'आपके उज्ज्वल भविष्य के लिए',exam:'वार्षिक मूल्यांकन परीक्षा',addr:'Offline Center: Bithlapur, Jamui',insta:'@gyanacademyjamui',yt:'Gyan Academy Jamui',board:'BSEB',dist:'JAMUI'};const I=[['name','संस्था का नाम',''],['tag','टैगलाइन',''],['exam','परीक्षा का नाम',''],['addr','पता',''],['insta','इंस्टाग्राम',''],['yt','यूट्यूब',''],['board','दूसरे पृष्ठ का शीर्षक',''],['dist','जिला (उपस्थिति पत्रक में)','']];
 const K=[['en','परीक्षा संख्या'],['rc','रोल कोड'],['date','परीक्षा की तिथि','date'],['ser','श्रृंखला अक्षर (जैसे A)']];
 const SUBJ=[['अनिवार्य विषय',[['गणित (Mathematics)',110],['सामाजिक विज्ञान (Social Science)',111],['विज्ञान (Science)',112],['अंग्रेजी सामान्य (English)',113]]],['मातृभाषा (MIL)',[['हिंदी (Hindi)',101],['बंगला (Bangla)',102],['उर्दू (Urdu)',103],['मैथिली (Maithili)',104]]],['द्वितीय भारतीय भाषा (SIL)',[['संस्कृत (Sanskrit)',105],['अहिंदी / राष्ट्रभाषा हिंदी (Non-Hindi)',106],['अरबी (Arabic)',107],['फारसी (Persian)',108],['भोजपुरी (Bhojpuri)',109]]],['ऐच्छिक विषय',[['उच्च गणित (Higher Mathematics)',114],['वाणिज्य (Commerce)',115],['अर्थशास्त्र (Economics)',116],['ललित कला (Fine Arts)',117],['गृह विज्ञान (Home Science)',118],['नृत्य (Dance)',119],['संगीत (Music)',120]]]];
 const MED=['हिंदी','English','उर्दू','बंगला','मैथिली'];
@@ -277,7 +277,7 @@ const PGS={o:omr1,a:omrA,b:omrB};let OK=['o'];
 const loadImg=u=>new Promise(r=>{const i=new Image(),t=setTimeout(()=>r(false),8000);i.onload=()=>{clearTimeout(t);r(true)};i.onerror=()=>{clearTimeout(t);r(false)};i.src=u});
 async function readyPh(list){const ids=list.map(s=>s.id).filter(id=>/^https?:/.test(pho(id)));if(!ids.length)return;toast('फ़ोटो तैयार हो रही हैं…');
 await Promise.all(ids.map(async id=>{if(!(await loadImg(pho(id)))){if(altPh[id])appPh[id]=altPh[id];else delete appPh[id]}}));list.forEach(s=>{s.photo=pho(s.id)})}
-async function smSync(p){await ready;const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ',keep=new Set();
+async function smSync(p){await ready;if(p.inst){const a=db.inst.nameApp||'';if(!db.inst.name||db.inst.name===a)db.inst.name=p.inst;db.inst.nameApp=p.inst}const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ',keep=new Set();
 p.classes.forEach(pc=>{const id='sm_'+pc.key;keep.add(id);let c=db.classes.find(x=>x.id==id);
 if(!c){const used=db.classes.map(x=>(x.ser||'').toUpperCase());c={id,name:pc.name,students:[],sub:'',sc:'',pali:'1ST',med:'हिंदी',date:'',en:'',rc:(db.classes[0]||{}).rc||'',ser:[...L].find(x=>!used.includes(x))||'A',ctr:0,bkFor:'|1ST'};db.classes.push(c)}
 c.name=pc.name;c.sm=1;const ids=new Set(pc.students.map(s=>s.id));
@@ -355,5 +355,5 @@ $('set').onclick=settings;
 $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({db,photos})],{type:'application/json'}));a.download='copy_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click()};
 (async()=>{try{const z=JSON.parse(await kv('get','appph')||'{}');appPh=z.p||{};altPh=z.a||{}}catch(e){}const x=await kv('get','db');if(x){try{db=JSON.parse(x);for(const c of db.classes)for(const s of c.students){const p=await kv('get','p'+s.id);if(p)photos[s.id]=p}}catch(e){}}
 if(!(await idb))note('इस ब्राउज़र में जानकारी सहेजी नहीं जा सकेगी। कृपया बैकअप डाउनलोड करते रहें।');
-I.forEach(f=>{if(db.inst[f[0]]==null)db.inst[f[0]]=f[2]});setFont(db.inst.font||'FNoto');cid=db.classes[0]?.id;render();_rdy()})();
+I.forEach(f=>{if(db.inst[f[0]]==null)db.inst[f[0]]=f[2];if(db.inst[f[0]]===OD[f[0]])db.inst[f[0]]=''});setFont(db.inst.font||'FNoto');cid=db.classes[0]?.id;render();_rdy()})();
 </script></body></html>
