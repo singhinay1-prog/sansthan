@@ -580,7 +580,7 @@ function tsAdd(){tsSync();const n=V('xn'),m=ph(V('xm'));if(!n||m.length!=10)retu
 async function tsDel(i){tsSync();if(await ask('हटाएं?')){D.xo.splice(+i,1);save();tsend()}}
 (function(){const o=out;out=function(){qzKill();return o.apply(this,arguments)}})();
 /* ===== कॉपी (उत्तर पुस्तिका निर्माता) — copy.html ===== */
-const CMV='20261216h';
+const CMV='20261216i';
 const cmPh=s=>s.pid?`https://drive.google.com/thumbnail?id=${s.pid}&sz=w400`:(s.ph||s.pt||'');
 function cmOpen(){if(!D)return toast('पहले संस्थान खोलें');let o=document.getElementById('cmov');
 if(!o){o=document.createElement('div');o.id='cmov';o.style.cssText='position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column';

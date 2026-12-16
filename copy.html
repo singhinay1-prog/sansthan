@@ -35,17 +35,20 @@ label{font-size:13.5px;font-weight:600;color:#445;display:block}
 .ph{width:38px;height:46px;border:1px dashed #99a;border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;color:#889}.ph img{width:100%;height:100%;object-fit:cover}
 #bar{display:block!important;position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -2px 8px #0002;padding:4px 10px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}#bar .br{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;padding:5px 0;max-width:720px;margin:0 auto}#bar .br+.br{border-top:1px solid #eceff3}#bar .br b{font-size:12.5px;line-height:1.25;color:#1b2430}#bar .br b small{display:block;font-weight:500;color:#667;font-size:11px}#bar .bc{display:flex;gap:6px;align-items:center}#bar .bc button,#bar .bc select{flex:1;min-width:0;min-height:38px;padding:6px 8px;font-size:14px}#bar .bc .nb{display:flex;align-items:center;gap:5px;font-size:12.5px;white-space:nowrap;font-weight:600;color:#445}#bar .nb input{width:54px;min-height:38px;padding:6px}#bar button.d{background:#1b2430;color:#fff}
 dialog{width:min(96vw,900px);border:0;border-radius:12px;padding:16px}dialog::backdrop{background:#0006}
-.pv svg+svg{margin-top:10px}.pv.pvp svg{aspect-ratio:910/1285;max-width:440px;margin:0 auto 10px;display:block}.pv svg{width:100%;aspect-ratio:1295/924;height:auto;border:1px solid #ccd;display:block}
+.pv svg+svg{margin-top:10px}.pv.pvp svg{aspect-ratio:910/1285;max-width:440px;margin:0 auto 10px;display:block}.pv.pvp svg.L{max-width:640px}.pv svg{width:100%;aspect-ratio:1295/924;height:auto;border:1px solid #ccd;display:block}
 .empty{text-align:center;padding:40px 10px;color:#556}
 svg text{font-family:var(--f,"FNoto",Mangal,Arial,sans-serif)}
 svg text.t{font-family:"FTitle",var(--f,"FNoto",Mangal,sans-serif)}
 #toast{position:fixed;left:10px;right:10px;top:64px;background:#1b2430;color:#fff;padding:10px 14px;border-radius:8px;z-index:50;display:none}#dlg2{width:min(92vw,460px)}
 #out{position:absolute;left:-12000px;top:0;width:1200px}
 @page{size:297mm 210mm;margin:0}
-@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page land{size:297mm 210mm;margin:0}
+@page port{size:210mm 297mm;margin:0}
+@media print{html,body{margin:0!important;padding:0!important;height:auto!important;min-height:0!important;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 header,main,#bar,dialog,#toast{display:none!important}
-#out{position:static;width:auto}
-#out svg{width:297mm;height:209.8mm;display:block;break-after:page}#out svg:last-child{break-after:auto}#out.portrait svg{width:210mm;height:296.8mm}}
+#out{position:static;width:auto;margin:0;padding:0;line-height:0;font-size:0}
+#out svg{display:block;margin:0 auto;overflow:hidden;break-inside:avoid;break-after:page;vertical-align:top}#out svg:last-child{break-after:auto}
+#out svg.L{page:land;width:297mm;height:201mm}#out svg.P{page:port;width:210mm;height:288mm}}
 @media(max-width:560px){.st{grid-template-columns:22px 36px 48px 1fr 64px auto auto;gap:4px}.st input{padding:6px 4px}.st button{padding:6px 7px}}
 .emb header b,.emb #exp,.emb header label.btn{display:none}.emb header{justify-content:flex-end;padding:6px 10px}.emb #nc,.emb #delc,.emb #addcard,.emb .st .x{display:none}.emb main{padding-top:6px}.emb .st input[readonly]{background:#f4f6fa;border-color:#e1e5ec}
 </style><style id="pgs"></style></head><body>
@@ -62,7 +65,7 @@ const L=(x1,y1,x2,y2,c='#000',d='')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke=
 const O=(x,y,r,t='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${R}" stroke-width="1.5"/>`+(t===''?'':T(x,y+4.2,t,12,{a:'middle',c:R}));
 const C={a:'middle',c:R};
 const dmy=d=>d?d.split('-').reverse().join('-'):'';
-const svg=h=>`<svg viewBox="0 0 1295 924" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${h}</svg>`;
+const svg=h=>`<svg class="L" viewBox="0 0 1295 924" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">${h}</svg>`;
 const dots='......................................';
 
 function page1(s){
@@ -123,9 +126,9 @@ function page2(t3){
 const n=db.inst;let h='';
 for(let y=t3?63:135;y<=858;y+=36)h+=L(0,y,1167,y);
 h+=L(1167,0,1167,924);
-h+=T(133,0,((n.name||'')+'   ').repeat(8),12,{a:'start',c:'#333',r:90,w:920});
+if(n.name)h+=`<text x="133" y="0" font-size="12" fill="#333" font-weight="700" text-anchor="start" data-rep="${esc(n.name)}" data-len="920" transform="rotate(90 133 0)" xml:space="preserve"> </text>`;
 if(!t3)h+=T(285,92,n.board,100,{a:'middle',w:185});
-if(!t3)h+=`<circle cx="640" cy="62" r="38" fill="#555"/><circle cx="640" cy="62" r="28" fill="#ddd"/>`+(n.logo?`<image href="${n.logo}" x="614" y="36" width="52" height="52"/>`:'');
+if(!t3)h+=`<circle cx="640" cy="62" r="38" fill="#555"/><circle cx="640" cy="62" r="28" fill="#ddd"/>`+(n.logo?`<image href="${n.logo}" ${n.logoRound?'x="612" y="34" width="56" height="56"':'x="614" y="36" width="52" height="52"'}/>`:'');
 h+=B(1177,17,118,60,'none','#000')+T(1236,38,'"परीक्षार्थी इसके नीचे के',12,{a:'middle',w:110})+T(1236,58,'भाग में कुछ नहीं लिखें ।"',12,{a:'middle',w:110});
 h+=B(1177,82,118,64,'none','#000')+T(1236,106,'"अंक देने हेतु स्थान',14,{a:'middle',w:110})+T(1236,128,'( परीक्षक इसी भाग में अंक',11,{a:'middle',w:110})+T(1236,141,'भरेंगे )"',11,{a:'middle'});
 h+=T(1128,891,n.name,15,{a:'end',b:1});
@@ -166,9 +169,10 @@ const sortS=c=>c.students.sort((a,b)=>(+a.rn||1e9)-(+b.rn||1e9)||a.nm.localeComp
 const add=(c,nm,rn)=>c.students.push({id:uid(),nm,rn:rn||String(mx(c,'rn')+1),bk:gen(c)});
 const full=(c,s)=>({...c,...s,photo:pho(s.id)});
 const img=(file,max,jpg)=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const m=new Image();m.onload=()=>{const k=Math.min(1,max/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);res(jpg?c.toDataURL('image/jpeg',.9):c.toDataURL('image/png'))};m.src=r.result};r.readAsDataURL(file)});
-const fit=r=>r.querySelectorAll('text[data-w]').forEach(t=>{const w=+t.dataset.w;try{if(t.getComputedTextLength()>w){t.setAttribute('textLength',w);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}});
+const fitRep=r=>r.querySelectorAll('text[data-rep]').forEach(t=>{const nm=t.dataset.rep,len=+t.dataset.len,fs=12,unit=nm+'   ';t.removeAttribute('textLength');t.setAttribute('font-size',fs);t.textContent=unit;let u=0;try{u=t.getComputedTextLength()}catch(e){}if(!(u>0))return;const k=Math.max(1,Math.round(len/u)),sc=Math.min(1.6,Math.max(.55,len/(k*u)));t.setAttribute('font-size',(fs*sc).toFixed(2));t.textContent=unit.repeat(k);t.setAttribute('textLength',len);t.setAttribute('lengthAdjust','spacing')});
+const fit=r=>(fitRep(r),r).querySelectorAll('text[data-w]').forEach(t=>{const w=+t.dataset.w;try{if(t.getComputedTextLength()>w){t.setAttribute('textLength',w);t.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}});
 function show(list,mode,n){$('out').innerHTML=mode=='omr'?list.map(s=>OK.map(k=>PGS[k](s)).join('')).join(''):mode=='second'?Array.from({length:n},()=>page2()+page3()).join(''):list.map(s=>mode=='first'?page1(s):page1(s)+page2()).join('');fit($('out'))}
-async function pdf(list,title,mode='first',n=2){if(mode!='second'&&!list.length)return note('कोई परीक्षार्थी नहीं चुना गया है।');$('out').classList.toggle('portrait',mode=='omr');$('pgs').textContent=mode=='omr'?'@page{size:210mm 297mm;margin:0}':'';if(mode!='second')await readyPh(list);
+async function pdf(list,title,mode='first',n=2){if(mode!='second'&&!list.length)return note('कोई परीक्षार्थी नहीं चुना गया है।');$('pgs').textContent='';if(mode!='second')await readyPh(list);
 show(list,mode,n);await sleep(250);await document.fonts.ready;show(list,mode,n);const o=document.title;document.title=title;toast('खुली प्रिंट विंडो में "पीडीएफ़ के रूप में सहेजें" चुनें। विंडो न खुले तो इस फ़ाइल को Chrome में खोलें।');setTimeout(()=>{try{print()}catch(e){}document.title=o},400)}
 
 function modal(html,setup){return new Promise(res=>{const d=$('dlg2');d.innerHTML=html;d.addEventListener('close',()=>res(undefined),{once:true});setup(d,v=>{res(v);d.close()});d.showModal()})}
@@ -187,14 +191,16 @@ const pad=(v,n)=>String(parseInt(v)||0).padStart(n,'0');
 const yr=c=>c.date?new Date(c.date).getFullYear():new Date().getFullYear();
 const dm=(d,s)=>{if(!d)return s?'DD/MM/YY':'';const[y,m,x]=d.split('-');return s?`${x}/${m}/${y.slice(2)}`:`${x}/${m}/${y}`};
 const numOf=c=>(String(c.name||'').match(/\d+/)||[''])[0];
-const svgP=h=>`<svg viewBox="0 0 910 1285" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect width="910" height="1285" fill="#fff"/>${h}</svg>`;
+const svgP=h=>`<svg class="P" viewBox="0 0 910 1285" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg"><rect width="910" height="1285" fill="#fff"/>${h}</svg>`;
+const svgL=h=>`<svg class="L" style="aspect-ratio:910/640" viewBox="0 0 910 640" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg"><rect width="910" height="640" fill="#fff"/>${h}</svg>`;
+const frameL=()=>{let h='';for(let y=98;y<620;y+=15.6)h+=`<rect x="22" y="${y.toFixed(1)}" width="9" height="4"/>`;for(let y=112;y<620;y+=15.6)h+=`<rect x="881" y="${y.toFixed(1)}" width="6" height="3"/>`;return`<g fill="#111">${h}${[[36,86,15,11],[878,92,13,10],[26,600,15,13],[868,600,13,13]].map(([x,y,w,k])=>`<rect x="${x}" y="${y}" width="${w}" height="${k}"/>`).join('')}</g>`};
 function ids(c,s){const y=yr(c)%100,ser=((c.ser||'A').toUpperCase().charCodeAt(0)-64)||1;return{omr:pad(y,2)+pad(ser,2)+pad(s.rn,6),roll:(c.rc||'')+'/'+pad((y+99)%100,2)+pad(s.rn,5),reg:(c.rc||'')+'-'+pad(s.rn,5)+'-'+pad((y+98)%100,2)}}
 function eng(c,sub){let p='';for(const[g,a]of sj(c))if(a.some(x=>x[0]==sub))p=/\(MIL\)/.test(g)?'MIL-':/\(SIL\)/.test(g)?'SIL-':'';const m=String(sub||'').match(/\(([^)]+)\)/);return p+(m?m[1]:String(sub||'')).toUpperCase()}
 function rowsOf(c){let t=(c.tt||[]).filter(r=>r&&r.sub);if(!t.length&&c.sub)t=[{sub:c.sub,date:c.date}];return t.map(r=>{const f=sj(c).flatMap(g=>g[1]).find(x=>x[0]==r.sub);return{code:f?String(f[1]+(!is12(c)&&c.pali=='2ND'?100:0)):'',nm:eng(c,r.sub),date:r.date?dm(r.date):''}})}
 function bcode(x,y,w,h,text,vert){text=String(text).replace(/\D/g,'');if(text.length%2)text='0'+text;const v=[105];for(let i=0;i<text.length;i+=2)v.push(+text.slice(i,i+2));let ck=105;for(let i=1;i<v.length;i++)ck+=i*v[i];v.push(ck%103,106);const pat=v.map(k=>C128[k]).join(''),tot=[...pat].reduce((a,b)=>a+ +b,0),L=(vert?h:w)/tot;let p=0,d='';[...pat].forEach((k,i)=>{const q=+k*L;if(i%2==0)d+=vert?`M${x} ${(y+p).toFixed(2)}h${w}v${q.toFixed(2)}h-${w}z`:`M${(x+p).toFixed(2)} ${y}h${q.toFixed(2)}v${h}h-${q.toFixed(2)}z`;p+=q});return`<path d="${d}" fill="#000" shape-rendering="crispEdges"/>`}
 const crn=(x,y,w,h,c='#222')=>`<path d="M${x} ${y+12}V${y}H${x+12}M${x+w-12} ${y}H${x+w}V${y+12}M${x} ${y+h-12}V${y+h}H${x+12}M${x+w-12} ${y+h}H${x+w}V${y+h-12}" fill="none" stroke="${c}" stroke-width="1.6"/>`;
 const frame=()=>{let h='';for(let y=98;y<1262;y+=15.6)h+=`<rect x="22" y="${y.toFixed(1)}" width="9" height="4"/>`;for(let y=112;y<1262;y+=15.6)h+=`<rect x="881" y="${y.toFixed(1)}" width="6" height="3"/>`;return`<g fill="#111">${h}${[[36,86,15,11],[878,92,13,10],[878,675,13,10],[26,1213,15,13],[868,1213,13,13]].map(([x,y,w,k])=>`<rect x="${x}" y="${y}" width="${w}" height="${k}"/>`).join('')}</g>`};
-const logo=(n,cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${OR}" stroke-width="${r/6}"/>`+(n.logo?`<image href="${n.logo}" x="${cx-r*.74}" y="${cy-r*.74}" width="${r*1.48}" height="${r*1.48}"/>`:'');
+const logo=(n,cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${OR}" stroke-width="${r/6}"/>`+(n.logo?(()=>{const q=n.logoRound?.91:.74;return`<image href="${n.logo}" x="${cx-r*q}" y="${cy-r*q}" width="${r*q*2}" height="${r*q*2}"/>`})():'');
 const Q=(x,y,r,t,z,c=OR,f='#fff')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="1.1"/>`+(t===''||t==null?'':T(x,y+z*.36,t,z,{a:'middle',c,b:0}));
 const photoBox=(s,x,y,w,h)=>B(x,y,w,h,'none','#333')+(s.photo?`<image href="${s.photo}" x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" preserveAspectRatio="xMidYMid slice"/>`:T(x+w/2,y+h/2,'फ़ोटो',16,{a:'middle',c:'#888'}));
 const tim=(rows,x0,y0,dx,dy,r)=>rows.map((q,i)=>[...q].map((k,j)=>{const cx=x0+j*dx,cy=y0+i*dy;return k=='1'?`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" fill="#111"/>`:`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${OR}" stroke-width="1.2"/>`}).join('')).join('');
@@ -253,7 +259,7 @@ h+=crn(795,232,70,200)+bcode(808,243,46,178,I.roll,1);
 [[45,104,423,346],[32,468,415,354],[458,468,419,354],[32,828,415,354],[458,828,419,354]].forEach(([x,y,w,k],i)=>{if(R[i])h+=blk(x,y,w,k,R[i])});
 return svgP(h)}
 
-function omrB(s){const n=db.inst,I=ids(s,s),R=rowsOf(s).slice(0,7);let h=frame();
+function omrB(s){const n=db.inst,I=ids(s,s),R=rowsOf(s).slice(0,7);let h=frameL();
 const cl=numOf(s)?numOf(s)+'TH':s.name,info=(ox,y0,st=14,vw=120)=>[['1. कक्षा :-',cl,50],['2. जिला का नाम :-',n.dist||'',78],['3. परीक्षा केंद्र का कोड एवं नाम :-',n.name,150],['4. रौल कोड / रौल नंबर :-',I.roll,98],['5. सूचीकरण संख्या :-',I.reg,86],['6. परीक्षार्थी का नाम :-',s.nm,96],['7. माता का नाम ____________','',0],['8. पिता का नाम :-',s.fa||'',78]].map(([a,v,dx],i)=>T(ox,y0+i*st,a,8.6,{c:OR,w:dx||110,b:0})+(v?T(ox+dx+4,y0+i*st,v,8.8,{c:KK,w:vw}):'')).join('');
 const head=(ox,sl=368)=>TT(ox+215,55,'बिहार विद्यालय परीक्षा समिति',22,240)+T(ox+215,72,`${n.exam||''}, ${yr(s)}`,11,{a:'middle',c:'#333',b:0,w:200})+T(ox+215,86,"उपस्थिति पत्रक - 'B' (सैद्धान्तिक परीक्षा के लिए)",11.5,{a:'middle',c:OR,w:230,b:0})+T(ox+215,100,"ATTENDANCE SHEET - 'B' (FOR THEORY EXAM)",8.6,{a:'middle',c:OR,w:190,b:0})+T(ox+sl,56,'SL No.:',10.5,{c:'#111',w:50});
 const bot=(ox,bx)=>L(ox+55,498,ox+255,498,'#333')+T(ox+155,552,'केन्द्राधीक्षक के नाम की मुहर',7.5,{a:'middle',c:'#111',w:190})+B(bx,498,172,62,'none','#333')+T(bx+90,518,'केन्द्राधीक्षक',14,{a:'middle',c:'#111',w:120})+T(bx+130,537,'स्कूल',14,{a:'middle',c:'#111',w:60})+T(bx+86,552,'केन्द्राधीक्षक की मुहर (Facsimile stamp of Center Superintendent)',6,{a:'middle',c:'#111',w:160});
@@ -270,7 +276,7 @@ h+=bcode(o+25,72,20,46,I.omr,1)+crn(o+20,66,34,58,'#444');
 h+=info(o+8,130,13,92)+bcode(o+265,108,128,32,I.omr)+T(o+330,166,'कृपया इस कॉलम में कुछ न लिखें',7.5,{a:'middle',c:OR,w:150})+T(o+330,176,'(Please do not write in the box)',7.5,{a:'middle',c:OR,w:150})+tim(['001000111','000010000','000011110'],o+275,193,13,14,5.2);
 h+=B(o+88,238,160,16,'none',OR)+T(o+168,249,'इन दोनों कॉलम को परीक्षार्थी द्वारा भरा जाएगा',8,{a:'middle',c:OR,w:150,b:0});
 h+=tb(o,[o+83,o+185,o+258,o+333,o+418],[['परीक्षा तिथि /','विषय का कोड एवं नाम'],['सेट कोड','(Set Code)'],['परीक्षार्थी का हस्ताक्षर',''],['उपस्थिति','(Attendance)'],['वीक्षक का हस्ताक्षर','']],(y,r)=>`<rect x="${o+84}" y="${y+.5}" width="100" height="28.3" fill="none"/>`+B(o+90,y+4,13,21,'none',OR)+[...'ABCDE'].map((k,j)=>Q(o+118+j*15,y+9,6.4,k,7,OR)).join('')+[...'FGHIJ'].map((k,j)=>Q(o+118+j*15,y+21,6.4,k,7,OR)).join('')+`<rect x="${o+186}" y="${y+.5}" width="71" height="28.3" fill="#f9dff0"/>`+['उपस्थित','अनुपस्थित','निष्कासित'].map((t,j)=>T(o+262,y+8+j*9,t,6.4,{c:OR,w:42,b:0})+Q(o+322,y+6.5+j*9,3.4,'',0)).join('')+`<rect x="${o+334}" y="${y+.5}" width="83" height="28.3" fill="#f9dff0"/>`)+bot(o,o+246);
-return svgP(h)}
+return svgL(h)}
 const PGS={o:omr1,a:omrA,b:omrB};let OK=['o'];
 
 /* ===== ऐप से जुड़ाव: कक्षा/बच्चों के नाम और फ़ोटो ऐप से अपने-आप आते हैं ===== */
@@ -313,12 +319,28 @@ function bar(){const c=cls();if(!c)return;const ok=$('omk')?$('omk').value:'o',n
 $('bar').innerHTML=`<div class="br"><b>उत्तर पुस्तिका<small>पहला पेज</small></b><div class="bc"><button id="bsel">चुने हुए (${n})</button><button id="ball">पूरी कक्षा (${c.students.length})</button></div></div><div class="br"><b>दूसरा व तीसरा<small>पेज (एक PDF)</small></b><div class="bc"><label class="nb">सेट<input id="ncp" type="number" min="1" value="${$('ncp')?$('ncp').value:2}"></label><button class="d" id="bsec">प्रीव्यू / PDF</button></div></div><div class="br"><b>OMR व<small>उपस्थिति पत्रक</small></b><div class="bc"><select id="omk"><option value="o" ${ok=='o'?'selected':''}>OMR उत्तर पत्रक</option><option value="a" ${ok=='a'?'selected':''}>उपस्थिति पत्रक A</option><option value="b" ${ok=='b'?'selected':''}>उपस्थिति पत्रक B</option><option value="all" ${ok=='all'?'selected':''}>तीनों (OMR + A + B)</option></select><button class="d" id="bomr">प्रीव्यू / PDF</button></div></div>`}
 function dlg(html){const d=$('dlg');d.innerHTML=html+'<p style="text-align:right"><button class="g" data-close>बंद करें</button></p>';d.showModal();return d}
 async function preview(s){if(!s.bk){s.bk=gen(cls());persist()}const d=dlg(`<div class="pv">${page1(full(cls(),s))}</div><p><button id="pvpdf">इसका पहला पेज पीडीएफ़ बनाएँ</button></p>`);$('pvpdf').onclick=()=>{d.close();prep(cls(),[s]);pdf([full(cls(),s)],s.nm+'_'+s.rn)};await sleep(200);await document.fonts.ready;fit(d)}
+
+function cropLogo(src){return new Promise(res=>{const im=new Image();im.onerror=()=>res(null);im.onload=()=>modal(`<h3>लोगो गोल क्रॉप करें</h3><p style="margin:0 0 8px;font-size:13px;color:#556">उँगली या माउस से खिसकाएँ, नीचे की पट्टी से बड़ा-छोटा करें।</p><canvas id="cc" width="300" height="300" style="width:300px;max-width:100%;touch-action:none;display:block;margin:0 auto;border-radius:8px;background:#eee;cursor:grab"></canvas><input id="cz" type="range" min="100" max="400" value="100" style="width:100%;margin-top:10px"><p style="text-align:right;margin:12px 0 0"><button class="g" id="m_n">रद्द करें</button> <button class="g" id="m_r">बिना क्रॉप</button> <button id="m_y">गोल क्रॉप सहेजें</button></p>`,(d,done)=>{
+const cv=d.querySelector('#cc'),g=cv.getContext('2d'),z=d.querySelector('#cz'),S=300,R=140,w=im.width,h=im.height,b=2*R/Math.min(w,h);let ox=0,oy=0;
+const sc=()=>b*z.value/100;
+const clamp=()=>{const s=sc(),mx=Math.max(0,w*s/2-R),my=Math.max(0,h*s/2-R);ox=Math.min(mx,Math.max(-mx,ox));oy=Math.min(my,Math.max(-my,oy))};
+const draw=()=>{clamp();const s=sc();g.clearRect(0,0,S,S);g.fillStyle='#fff';g.fillRect(0,0,S,S);g.drawImage(im,S/2+ox-w*s/2,S/2+oy-h*s/2,w*s,h*s);g.save();g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.rect(0,0,S,S);g.arc(S/2,S/2,R,0,Math.PI*2);g.fill('evenodd');g.restore();g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(S/2,S/2,R,0,Math.PI*2);g.stroke()};
+let px=0,py=0,dn=false;const k=()=>cv.getBoundingClientRect().width/S;
+cv.onpointerdown=e=>{dn=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
+cv.onpointermove=e=>{if(!dn)return;ox+=(e.clientX-px)/k();oy+=(e.clientY-py)/k();px=e.clientX;py=e.clientY;draw()};
+cv.onpointerup=cv.onpointercancel=()=>{dn=false;cv.style.cursor='grab'};
+cv.onwheel=e=>{e.preventDefault();z.value=Math.min(400,Math.max(100,+z.value-Math.sign(e.deltaY)*12));draw()};
+z.oninput=draw;draw();
+d.querySelector('#m_y').onclick=()=>{clamp();const o=document.createElement('canvas');o.width=o.height=400;const q=o.getContext('2d'),f=200/R,s=sc()*f;q.beginPath();q.arc(200,200,200,0,Math.PI*2);q.clip();q.drawImage(im,200+ox*f-w*s/2,200+oy*f-h*s/2,w*s,h*s);done(['crop',o.toDataURL('image/png')])};
+d.querySelector('#m_r').onclick=()=>done(['raw']);d.querySelector('#m_n').onclick=()=>done(null)}).then(res);im.src=src})}
 function settings(){const d=dlg(`<h3>संस्था की सेटिंग</h3><div class="grid">${I.map(([k,l])=>`<label>${l}<input data-i="${k}" value="${esc(db.inst[k])}"></label>`).join('')}
 <label>अक्षर का प्रकार<select id="fsel"><option value="FNoto">नोटो सैंस</option><option value="FMukta">मुक्ता</option><option value="FHind">हिंद</option></select></label>
 <label>लोगो (दूसरे पेज के गोल निशान में)<input type="file" id="logo" accept="image/*"></label>
+<label>लोगो क्रॉप<button type="button" class="g" id="logoCrop">✂️ लोगो गोल क्रॉप करें</button></label>
 <label>अपना फ़ॉन्ट .ttf (वैकल्पिक)<input type="file" id="ttf" accept=".ttf,.otf"></label></div>`);
 $('fsel').value=db.inst.font||'FNoto';$('fsel').onchange=e=>{setFont(e.target.value);persist()};
-$('logo').onchange=async e=>{if(e.target.files[0]){db.inst.logo=await img(e.target.files[0],400);persist()}};
+$('logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;const src=await img(f,800),r=await cropLogo(src);if(!r)return;if(r[0]=='crop'){db.inst.logo=r[1];db.inst.logoRound=1}else{db.inst.logo=await img(f,400);db.inst.logoRound=0}db.inst.logoSrc=src;persist();toast('लोगो सेव हो गया।')};
+$('logoCrop').onclick=async()=>{const src=db.inst.logoSrc||db.inst.logo;if(!src)return note('पहले ऊपर से लोगो की फ़ोटो चुनें।');const r=await cropLogo(src);if(r&&r[0]=='crop'){db.inst.logo=r[1];db.inst.logoRound=1;persist();toast('लोगो गोल क्रॉप हो गया।')}};
 $('ttf').onchange=async e=>{try{const f=new FontFace('MyFont',await e.target.files[0].arrayBuffer());await f.load();document.fonts.add(f);document.documentElement.style.setProperty('--f','MyFont')}catch(x){note('यह फ़ॉन्ट फ़ाइल नहीं खुली।')}}}
 
 document.addEventListener('click',async e=>{const t=e.target,c=cls(),g=a=>t.closest('['+a+']');
