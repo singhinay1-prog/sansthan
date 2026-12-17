@@ -122,21 +122,22 @@ h+=T(832,846,n.addr,16,{b:0,w:275})+T(832,870,'Instagram: '+n.insta,16,{b:0,w:27
 h+=B(1130,800,158,80)+T(1209,830,'जाँचकर्ता के हस्ताक्षर',17,{...C,w:145})+T(1209,850,'(Signature Of Invigilator)',12,C);
 return svg(h)}
 
+const DOT={A:'01110/10001/10001/11111/10001/10001/10001',B:'11110/10001/10001/11110/10001/10001/11110',C:'01111/10000/10000/10000/10000/10000/01111',D:'11110/10001/10001/10001/10001/10001/11110',E:'11111/10000/10000/11110/10000/10000/11111',F:'11111/10000/10000/11110/10000/10000/10000',G:'01111/10000/10000/10011/10001/10001/01111',H:'10001/10001/10001/11111/10001/10001/10001',I:'11111/00100/00100/00100/00100/00100/11111',J:'00111/00010/00010/00010/00010/10010/01100',K:'10001/10010/10100/11000/10100/10010/10001',L:'10000/10000/10000/10000/10000/10000/11111',M:'10001/11011/10101/10101/10001/10001/10001',N:'10001/11001/10101/10101/10011/10001/10001',O:'01110/10001/10001/10001/10001/10001/01110',P:'11110/10001/10001/11110/10000/10000/10000',Q:'01110/10001/10001/10001/10101/10010/01101',R:'11110/10001/10001/11110/10100/10010/10001',S:'01111/10000/10000/01110/00001/00001/11110',T:'11111/00100/00100/00100/00100/00100/00100',U:'10001/10001/10001/10001/10001/10001/01110',V:'10001/10001/10001/10001/10001/01010/00100',W:'10001/10001/10001/10101/10101/11011/10001',X:'10001/10001/01010/00100/01010/10001/10001',Y:'10001/10001/01010/00100/00100/00100/00100',Z:'11111/00001/00010/00100/01000/10000/11111','0':'01110/10001/10011/10101/11001/10001/01110','1':'00100/01100/00100/00100/00100/00100/01110','2':'01110/10001/00001/00010/00100/01000/11111','3':'11111/00010/00100/00010/00001/10001/01110','4':'00010/00110/01010/10010/11111/00010/00010','5':'11111/10000/11110/00001/00001/10001/01110','6':'00110/01000/10000/11110/10001/10001/01110','7':'11111/00001/00010/00100/01000/01000/01000','8':'01110/10001/10001/01110/10001/10001/01110','9':'01110/10001/10001/01111/00001/00010/01100','-':'00000/00000/00000/11111/00000/00000/00000','.':'00000/00000/00000/00000/00000/01100/01100','&':'01100/10010/10100/01000/10101/10010/01101',' ':'00000/00000/00000/00000/00000/00000/00000'};
+const dotText=(txt,cx,y0,W=400,pm=8.1)=>{const t=String(txt||'').toUpperCase(),G=[...t].map(c=>DOT[c]);if(!t||G.some(g=>!g))return'';const n=G.length,p=Math.min(pm,W/(6*n-1)),x0=cx-(6*n-1)*p/2;let h='';G.forEach((g,i)=>g.split('/').forEach((row,r)=>[...row].forEach((b,c)=>{if(b=='1')h+=`<rect x="${(x0+(i*6+c)*p).toFixed(1)}" y="${(y0+r*p).toFixed(1)}" width="${(p*.8).toFixed(1)}" height="${(p*.8).toFixed(1)}"/>`})));return`<g fill="#222">${h}</g>`};
 function page2(t3){
 const n=db.inst;let h='';
 for(let y=t3?63:135;y<=858;y+=36)h+=L(0,y,1167,y);
 h+=L(1167,0,1167,924);
 if(n.name)h+=`<text x="133" y="0" font-size="12" fill="#333" font-weight="700" text-anchor="start" data-rep="${esc(n.name)}" data-len="920" transform="rotate(90 133 0)" xml:space="preserve"> </text>`;
-if(!t3)h+=T(285,92,n.board,100,{a:'middle',w:185});
+if(!t3)h+=dotText(n.board||'BSEB',285,40)||T(285,92,n.board||'BSEB',100,{a:'middle',w:185});
 if(!t3)h+=`<circle cx="640" cy="62" r="38" fill="#555"/><circle cx="640" cy="62" r="28" fill="#ddd"/>`+(n.logo?`<image href="${n.logo}" ${n.logoRound?'x="612" y="34" width="56" height="56"':'x="614" y="36" width="52" height="52"'}/>`:'');
 h+=B(1177,17,118,60,'none','#000')+T(1236,38,'"परीक्षार्थी इसके नीचे के',12,{a:'middle',w:110})+T(1236,58,'भाग में कुछ नहीं लिखें ।"',12,{a:'middle',w:110});
 h+=B(1177,82,118,64,'none','#000')+T(1236,106,'"अंक देने हेतु स्थान',14,{a:'middle',w:110})+T(1236,128,'( परीक्षक इसी भाग में अंक',11,{a:'middle',w:110})+T(1236,141,'भरेंगे )"',11,{a:'middle'});
 h+=T(1128,891,n.name,15,{a:'end',b:1});
-h+=B(20,874,84,32,'none','#888'); // पेज नंबर की खाली जगह (कुछ छपा नहीं)
 return svg(h)}
 const page3=()=>page2(1);
 
-const OD={name:'GYAN ACADEMY JAMUI',tag:'आपके उज्ज्वल भविष्य के लिए',exam:'वार्षिक मूल्यांकन परीक्षा',addr:'Offline Center: Bithlapur, Jamui',insta:'@gyanacademyjamui',yt:'Gyan Academy Jamui',board:'BSEB',dist:'JAMUI'};const I=[['name','संस्था का नाम',''],['tag','टैगलाइन',''],['exam','परीक्षा का नाम',''],['addr','पता',''],['insta','इंस्टाग्राम',''],['yt','यूट्यूब',''],['board','दूसरे पृष्ठ का शीर्षक',''],['dist','जिला (उपस्थिति पत्रक में)','']];
+const OD={name:'GYAN ACADEMY JAMUI',tag:'आपके उज्ज्वल भविष्य के लिए',exam:'वार्षिक मूल्यांकन परीक्षा',addr:'Offline Center: Bithlapur, Jamui',insta:'@gyanacademyjamui',yt:'Gyan Academy Jamui',dist:'JAMUI'};const I=[['name','संस्था का नाम',''],['tag','टैगलाइन',''],['exam','परीक्षा का नाम',''],['addr','पता',''],['insta','इंस्टाग्राम',''],['yt','यूट्यूब',''],['board','दूसरे पृष्ठ का शीर्षक','BSEB'],['dist','जिला (उपस्थिति पत्रक में)','']];
 const K=[['en','परीक्षा संख्या'],['rc','रोल कोड'],['date','परीक्षा की तिथि','date'],['ser','श्रृंखला अक्षर (जैसे A)']];
 const SUBJ=[['अनिवार्य विषय',[['गणित (Mathematics)',110],['सामाजिक विज्ञान (Social Science)',111],['विज्ञान (Science)',112],['अंग्रेजी सामान्य (English)',113]]],['मातृभाषा (MIL)',[['हिंदी (Hindi)',101],['बंगला (Bangla)',102],['उर्दू (Urdu)',103],['मैथिली (Maithili)',104]]],['द्वितीय भारतीय भाषा (SIL)',[['संस्कृत (Sanskrit)',105],['अहिंदी / राष्ट्रभाषा हिंदी (Non-Hindi)',106],['अरबी (Arabic)',107],['फारसी (Persian)',108],['भोजपुरी (Bhojpuri)',109]]],['ऐच्छिक विषय',[['उच्च गणित (Higher Mathematics)',114],['वाणिज्य (Commerce)',115],['अर्थशास्त्र (Economics)',116],['ललित कला (Fine Arts)',117],['गृह विज्ञान (Home Science)',118],['नृत्य (Dance)',119],['संगीत (Music)',120]]]];
 const MED=['हिंदी','English','उर्दू','बंगला','मैथिली'];
@@ -208,7 +209,7 @@ const thick=(x1,y1,x2,y2,c='#111',w=2.6)=>`<path d="M${x1} ${y1}L${x2} ${y2}" st
 
 function omr1(s){const n=db.inst,I=ids(s,s);let h=frame();
 h+=logo(n,60,34,34)+TT(455,33,'बिहार विद्यालय परीक्षा समिति',35,540);
-h+=T(455,60,`${n.exam||''}, ${yr(s)} (${s.name})`,16,{a:'middle',c:'#333',b:0,w:520})+T(455,79,'ओ. एम. आर. उत्तर पत्रक (OMR ANSWER SHEET)',17,{a:'middle',c:OR,w:340})+L(310,83,600,83,OR);
+h+=T(455,60,`${n.exam?n.exam+', ':''}${yr(s)} (${s.name})`,16,{a:'middle',c:'#333',b:0,w:520})+T(455,79,'ओ. एम. आर. उत्तर पत्रक (OMR ANSWER SHEET)',17,{a:'middle',c:OR,w:340})+L(310,83,600,83,OR);
 h+=T(70,104,'परीक्षार्थी पीछे की तरफ "विद्यार्थियों के लिए निर्देश" आवश्यक पढ़ें। (Examinees must read "Instructions for Examinees" on the back side) गोले/',11.2,{c:OR,w:800,b:0})+T(70,123,'काले बॉल पेन से लिखें तथा उचित गोले को नीले/काले बॉल पेन से पूरा भरें (Write and darken the appropriate circles with Blue/Black Ball Pen)',11.2,{c:OR,w:800,b:0});
 h+=B(85,138,186,80,'none',OR)+T(178,163,'ओ. एम. आर. संख्या',20,{a:'middle',c:OR,w:166})+T(178,183,'OMR NUMBER',16,{a:'middle',c:OR,b:0})+T(178,209,I.omr,22,{a:'middle',c:OR});
 h+=crn(305,140,187,82)+bcode(320,156,160,46,I.omr)+T(400,217,I.omr,13,{a:'middle',b:0,c:'#000'});
@@ -239,7 +240,7 @@ return svgP(h)}
 
 function blk(x,y,w,h0,r){let g=B(x,y,w,h0,'none','#111');
 g+=T(x+16,y+24,'विषय का कोड एवं नाम',17,{c:OR,w:160,b:0})+T(x+185,y+23,(r.code?r.code+'- ':'')+r.nm,14.5,{c:'#111',w:w-205});
-g+=T(x+18,y+56,'परीक्षा की तिथि',17,{c:OR,w:130,b:0})+T(x+150,y+55,r.date,14.5,{c:'#111',w:90});
+g+=T(x+18,y+56,'परीक्षा की तिथि',17,{c:OR,w:130,b:0})+L(x+152,y+57,x+240,y+57,'#777');
 const lx=x+13,ty=y+68;g+=B(lx,ty,224,h0-78,'none',OR)+T(lx+8,y+84,'परीक्षार्थी प्रश्न पत्र क्रमांक (Question Booklist Serial No.)',6.8,{c:OR,w:208,b:0})+T(lx+8,y+95,'को नीचे बॉक्स में लिखे तथा उसी के संबंधित गोले को भरे',6.8,{c:OR,w:208,b:0});
 const gx=lx+5,pt=(h0-158)/9;let cx0=gx;[3,4,3].forEach(k=>{g+=B(cx0,y+102,k*19,20,'none',OR);for(let i=1;i<k;i++)g+=L(cx0+i*19,y+102,cx0+i*19,y+122,OR);for(let d=0;d<10;d++)for(let i=0;i<k;i++)g+=Q(cx0+i*19+9.5,y+132+d*pt,8.2,d,10.5);cx0+=k*19+6});
 const px=x+249,pw=w-254;g+=B(px,y+34,pw,h0-44,'none',OR)+T(px+pw/2,y+95,'परीक्षार्थी का हस्ताक्षर ↑',9,{a:'middle',c:OR,w:pw-24,b:0})+L(px,y+104,px+pw,y+104,OR);
@@ -249,19 +250,20 @@ g+=L(px,y+277,px+pw,y+277,OR)+T(px+pw/2,y+h0-24,'वीक्षक का ह�
 
 function omrA(s){const n=db.inst,I=ids(s,s),R=rowsOf(s);let h=frame();
 h+=logo(n,66,44,38)+TT(445,31,'बिहार विद्यालय परीक्षा समिति',32,520);
-h+=T(445,52,`${n.exam||''}, ${yr(s)} उपस्थिति पत्रक - 'A' (सैद्धान्तिक परीक्षा के लिए).`,13.5,{a:'middle',c:OR,w:480,b:0})+T(445,72,"ATTENDANCE SHEET -'A' (FOR THEORY EXAM)",15,{a:'middle',c:OR,w:300,b:0})+L(280,76,612,76,OR);
-const lb=(y,t,w)=>T(482,y,t,12.2,{c:OR,w:w||120,b:0});
-h+=lb(100,'परीक्षार्थी का नाम :',112)+T(598,100,s.nm,13,{c:KK,w:105})+lb(122,'रौल कोड/रौल नंबर :',118)+T(606,122,I.roll,11.5,{c:KK,w:96})+lb(143,'सूचीकरण संख्या :',100)+T(588,143,I.reg,11.5,{c:KK,w:112})+lb(164,'कक्षा :',50)+T(530,164,numOf(s)?numOf(s)+'TH':s.name,12,{c:KK,w:90})+lb(186,'जिला का नाम :',90)+T(576,186,n.dist||'',12,{c:KK,w:120})+lb(208,'परीक्षा केंद्र का कोड एवं नाम :',190)+T(494,224,n.name,11,{c:KK,w:190});
-h+=B(706,75,154,124,'none','#222')+T(783,112,'केन्द्राधीक्षक',18,{a:'middle',c:'#222',w:130})+T(783,138,'स्कूल',18,{a:'middle',c:'#222',w:100})+L(706,168,860,168,'#222')+T(783,180,'केन्द्राधीक्षक की मुहर',7.5,{a:'middle',c:OR,w:140})+T(783,191,"(CentralSuperintendent's seal)",7.5,{a:'middle',c:OR,w:140});
-h+=photoBox(s,485,236,118,140)+crn(610,232,190,72)+bcode(626,242,162,52,I.omr);
-h+=T(722,342,'कृपया इस बॉक्स में कुछ नहीं भरे',8.5,{a:'middle',c:OR,w:170,b:0})+T(722,356,'(Please do not write in this box)',8.5,{a:'middle',c:OR,w:170,b:0})+tim(['01100010','01111011','11001110'],508,397,38,22.5,8);
-h+=crn(795,232,70,200)+bcode(808,243,46,178,I.roll,1);
-[[45,104,423,346],[32,468,415,354],[458,468,419,354],[32,828,415,354],[458,828,419,354]].forEach(([x,y,w,k],i)=>{if(R[i])h+=blk(x,y,w,k,R[i])});
+h+=T(445,52,`${n.exam?n.exam+', ':''}${yr(s)} उपस्थिति पत्रक - 'A' (सैद्धान्तिक परीक्षा के लिए).`,13.5,{a:'middle',c:OR,w:480,b:0})+T(445,72,"ATTENDANCE SHEET -'A' (FOR THEORY EXAM)",15,{a:'middle',c:OR,w:300,b:0})+L(280,76,612,76,OR);
+let hh='';const lb=(y,t,w)=>T(482,y,t,12.2,{c:OR,w:w||120,b:0});
+hh+=lb(100,'परीक्षार्थी का नाम :',112)+T(598,100,s.nm,13,{c:KK,w:105})+lb(122,'रौल कोड/रौल नंबर :',118)+T(606,122,I.roll,11.5,{c:KK,w:96})+lb(143,'सूचीकरण संख्या :',100)+T(588,143,I.reg,11.5,{c:KK,w:112})+lb(164,'कक्षा :',50)+T(530,164,numOf(s)?numOf(s)+'TH':s.name,12,{c:KK,w:90})+lb(186,'जिला का नाम :',90)+T(576,186,n.dist||'',12,{c:KK,w:120})+lb(208,'परीक्षा केंद्र का कोड एवं नाम :',190)+T(494,224,n.name,11,{c:KK,w:190});
+hh+=B(706,75,154,124,'none','#222')+T(783,112,'केन्द्राधीक्षक',18,{a:'middle',c:'#222',w:130})+T(783,138,'स्कूल',18,{a:'middle',c:'#222',w:100})+L(706,168,860,168,'#222')+T(783,180,'केन्द्राधीक्षक की मुहर',7.5,{a:'middle',c:OR,w:140})+T(783,191,"(CentralSuperintendent's seal)",7.5,{a:'middle',c:OR,w:140});
+hh+=photoBox(s,485,236,118,140)+crn(610,232,190,72)+bcode(626,242,162,52,I.omr);
+hh+=T(722,342,'कृपया इस बॉक्स में कुछ नहीं भरे',8.5,{a:'middle',c:OR,w:170,b:0})+T(722,356,'(Please do not write in this box)',8.5,{a:'middle',c:OR,w:170,b:0})+tim(['01100010','01111011','11001110'],508,397,38,22.5,8);
+hh+=crn(795,232,70,200)+bcode(808,243,46,178,I.roll,1);
+const six=R.length>5;h+=six?`<g transform="translate(528 84) scale(.76) translate(-480 -84)">${hh}</g>`:hh;
+if(six){const k=.76,cells=[[240,100,423,346],[240,372,415,354],[668,372,419,354],[240,650,415,354],[668,650,419,354],[240,928,415,354],[668,928,419,354]];R.slice(0,7).forEach((r,i)=>{const[cx,y,w,q]=cells[i];h+=`<g transform="translate(${(cx-w*k/2).toFixed(1)} ${y}) scale(${k})">${blk(0,0,w,q,r)}</g>`})}else [[45,104,423,346],[32,468,415,354],[458,468,419,354],[32,828,415,354],[458,828,419,354]].forEach(([x,y,w,k],i)=>{if(R[i])h+=blk(x,y,w,k,R[i])});
 return svgP(h)}
 
 function omrB(s){const n=db.inst,I=ids(s,s),R=rowsOf(s).slice(0,7);let h=frameL();
 const cl=numOf(s)?numOf(s)+'TH':s.name,info=(ox,y0,st=14,vw=120)=>[['1. कक्षा :-',cl,50],['2. जिला का नाम :-',n.dist||'',78],['3. परीक्षा केंद्र का कोड एवं नाम :-',n.name,150],['4. रौल कोड / रौल नंबर :-',I.roll,98],['5. सूचीकरण संख्या :-',I.reg,86],['6. परीक्षार्थी का नाम :-',s.nm,96],['7. माता का नाम ____________','',0],['8. पिता का नाम :-',s.fa||'',78]].map(([a,v,dx],i)=>T(ox,y0+i*st,a,8.6,{c:OR,w:dx||110,b:0})+(v?T(ox+dx+4,y0+i*st,v,8.8,{c:KK,w:vw}):'')).join('');
-const head=(ox,sl=368)=>TT(ox+215,55,'बिहार विद्यालय परीक्षा समिति',22,240)+T(ox+215,72,`${n.exam||''}, ${yr(s)}`,11,{a:'middle',c:'#333',b:0,w:200})+T(ox+215,86,"उपस्थिति पत्रक - 'B' (सैद्धान्तिक परीक्षा के लिए)",11.5,{a:'middle',c:OR,w:230,b:0})+T(ox+215,100,"ATTENDANCE SHEET - 'B' (FOR THEORY EXAM)",8.6,{a:'middle',c:OR,w:190,b:0})+T(ox+sl,56,'SL No.:',10.5,{c:'#111',w:50});
+const head=(ox,sl=368)=>TT(ox+215,55,'बिहार विद्यालय परीक्षा समिति',22,240)+T(ox+215,72,`${n.exam?n.exam+', ':''}${yr(s)}`,11,{a:'middle',c:'#333',b:0,w:200})+T(ox+215,86,"उपस्थिति पत्रक - 'B' (सैद्धान्तिक परीक्षा के लिए)",11.5,{a:'middle',c:OR,w:230,b:0})+T(ox+215,100,"ATTENDANCE SHEET - 'B' (FOR THEORY EXAM)",8.6,{a:'middle',c:OR,w:190,b:0})+T(ox+sl,56,'SL No.:',10.5,{c:'#111',w:50});
 const bot=(ox,bx)=>L(ox+55,498,ox+255,498,'#333')+T(ox+155,552,'केन्द्राधीक्षक के नाम की मुहर',7.5,{a:'middle',c:'#111',w:190})+B(bx,498,172,62,'none','#333')+T(bx+90,518,'केन्द्राधीक्षक',14,{a:'middle',c:'#111',w:120})+T(bx+130,537,'स्कूल',14,{a:'middle',c:'#111',w:60})+T(bx+86,552,'केन्द्राधीक्षक की मुहर (Facsimile stamp of Center Superintendent)',6,{a:'middle',c:'#111',w:160});
 const tb=(ox,cols,hdr,rowf)=>{let g=B(ox,258,cols[cols.length-1]-ox,25,'none','#666');cols.forEach(x=>g+=L(x,258,x,283+7*29.3,'#666'));g+=L(ox,283+7*29.3,cols[cols.length-1],283+7*29.3,'#666');for(let i=0;i<=7;i++)g+=L(ox,283+i*29.3,cols[cols.length-1],283+i*29.3,'#666');hdr.forEach(([a,b],i)=>{const c0=i?cols[i-1]:ox;g+=T((c0+cols[i])/2,268,a,7,{a:'middle',c:'#555',w:cols[i]-c0-6,b:0})+T((c0+cols[i])/2,278,b,7,{a:'middle',c:'#555',w:cols[i]-c0-6,b:0})});for(let i=0;i<7;i++){const y=283+i*29.3,r=R[i];if(r){g+=T(ox+6,y+12,(r.code?r.code+' - ':'')+r.nm,8.8,{c:'#111',w:cols[0]-ox-10})+T(ox+6,y+24,r.date,8.8,{c:'#111',w:80});g+=rowf(y,r)}}return g};
 // बायाँ पेज
@@ -334,14 +336,12 @@ z.oninput=draw;draw();
 d.querySelector('#m_y').onclick=()=>{clamp();const o=document.createElement('canvas');o.width=o.height=400;const q=o.getContext('2d'),f=200/R,s=sc()*f;q.beginPath();q.arc(200,200,200,0,Math.PI*2);q.clip();q.drawImage(im,200+ox*f-w*s/2,200+oy*f-h*s/2,w*s,h*s);done(['crop',o.toDataURL('image/png')])};
 d.querySelector('#m_r').onclick=()=>done(['raw']);d.querySelector('#m_n').onclick=()=>done(null)}).then(res);im.src=src})}
 function settings(){const d=dlg(`<h3>संस्था की सेटिंग</h3><div class="grid">${I.map(([k,l])=>`<label>${l}<input data-i="${k}" value="${esc(db.inst[k])}"></label>`).join('')}
-<label>अक्षर का प्रकार<select id="fsel"><option value="FNoto">नोटो सैंस</option><option value="FMukta">मुक्ता</option><option value="FHind">हिंद</option></select></label>
-<label>लोगो (दूसरे पेज के गोल निशान में)<input type="file" id="logo" accept="image/*"></label>
-<label>लोगो क्रॉप<button type="button" class="g" id="logoCrop">✂️ लोगो गोल क्रॉप करें</button></label>
-<label>अपना फ़ॉन्ट .ttf (वैकल्पिक)<input type="file" id="ttf" accept=".ttf,.otf"></label></div>`);
-$('fsel').value=db.inst.font||'FNoto';$('fsel').onchange=e=>{setFont(e.target.value);persist()};
+<label>बिहार बोर्ड का लोगो (सभी शीट और दूसरे पेज पर)<input type="file" id="logo" accept="image/*"></label>
+<label>लोगो क्रॉप<button type="button" class="g" id="logoCrop">✂️ लोगो गोल क्रॉप करें</button></label></div>`);
+
 $('logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;const src=await img(f,800),r=await cropLogo(src);if(!r)return;if(r[0]=='crop'){db.inst.logo=r[1];db.inst.logoRound=1}else{db.inst.logo=await img(f,400);db.inst.logoRound=0}db.inst.logoSrc=src;persist();toast('लोगो सेव हो गया।')};
 $('logoCrop').onclick=async()=>{const src=db.inst.logoSrc||db.inst.logo;if(!src)return note('पहले ऊपर से लोगो की फ़ोटो चुनें।');const r=await cropLogo(src);if(r&&r[0]=='crop'){db.inst.logo=r[1];db.inst.logoRound=1;persist();toast('लोगो गोल क्रॉप हो गया।')}};
-$('ttf').onchange=async e=>{try{const f=new FontFace('MyFont',await e.target.files[0].arrayBuffer());await f.load();document.fonts.add(f);document.documentElement.style.setProperty('--f','MyFont')}catch(x){note('यह फ़ॉन्ट फ़ाइल नहीं खुली।')}}}
+}
 
 document.addEventListener('click',async e=>{const t=e.target,c=cls(),g=a=>t.closest('['+a+']');
 if(g('data-close'))return $('dlg').close();
@@ -372,10 +372,10 @@ else if(d.x){t.checked?sel.add(d.x):sel.delete(d.x);bar()}
 else if(d.p&&t.files[0]){setPhoto(d.p,await img(t.files[0],900,1));renderList()}
 else if(t.id=='selall'){const k=q.trim().toLowerCase();c.students.filter(s=>!k||s.nm.toLowerCase().includes(k)||s.rn==k).forEach(s=>t.checked?sel.add(s.id):sel.delete(s.id));renderList()}
 else if(t.id=='mph'){let ok=0,no=[];for(const f of t.files){const b=f.name.replace(/\.[^.]+$/,'').trim(),s=c.students.find(s=>s.rn==b||s.nm.toLowerCase()==b.toLowerCase());if(s){setPhoto(s.id,await img(f,900,1));ok++}else no.push(f.name)}t.value='';renderList();note(ok+' फ़ोटो जुड़ीं।'+(no.length?'\nइनका रोल नंबर नहीं मिला: '+no.slice(0,10).join(', '):''))}
-else if(t.id=='imp'&&t.files[0]){try{const x=JSON.parse(await t.files[0].text());if(!x.db)throw 0;db=x.db;photos=x.photos||{};await kv('set','db',JSON.stringify(db));for(const k in photos)await kv('set','p'+k,photos[k]);cid=db.classes[0]?.id;setFont(db.inst.font||'FNoto');render()}catch(z){note('यह सही बैकअप फ़ाइल नहीं है।')}}});
+else if(t.id=='imp'&&t.files[0]){try{const x=JSON.parse(await t.files[0].text());if(!x.db)throw 0;db=x.db;photos=x.photos||{};await kv('set','db',JSON.stringify(db));for(const k in photos)await kv('set','p'+k,photos[k]);cid=db.classes[0]?.id;setFont('FNoto');render()}catch(z){note('यह सही बैकअप फ़ाइल नहीं है।')}}});
 $('set').onclick=settings;
 $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({db,photos})],{type:'application/json'}));a.download='copy_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click()};
 (async()=>{try{const z=JSON.parse(await kv('get','appph')||'{}');appPh=z.p||{};altPh=z.a||{}}catch(e){}const x=await kv('get','db');if(x){try{db=JSON.parse(x);for(const c of db.classes)for(const s of c.students){const p=await kv('get','p'+s.id);if(p)photos[s.id]=p}}catch(e){}}
 if(!(await idb))note('इस ब्राउज़र में जानकारी सहेजी नहीं जा सकेगी। कृपया बैकअप डाउनलोड करते रहें।');
-I.forEach(f=>{if(db.inst[f[0]]==null)db.inst[f[0]]=f[2];if(db.inst[f[0]]===OD[f[0]])db.inst[f[0]]=''});setFont(db.inst.font||'FNoto');cid=db.classes[0]?.id;render();_rdy()})();
+I.forEach(f=>{if(db.inst[f[0]]==null)db.inst[f[0]]=f[2];if(db.inst[f[0]]===OD[f[0]])db.inst[f[0]]=''});if(!db.inst.board)db.inst.board='BSEB';setFont('FNoto');cid=db.classes[0]?.id;render();_rdy()})();
 </script></body></html>

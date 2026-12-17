@@ -580,11 +580,11 @@ function tsAdd(){tsSync();const n=V('xn'),m=ph(V('xm'));if(!n||m.length!=10)retu
 async function tsDel(i){tsSync();if(await ask('हटाएं?')){D.xo.splice(+i,1);save();tsend()}}
 (function(){const o=out;out=function(){qzKill();return o.apply(this,arguments)}})();
 /* ===== कॉपी (उत्तर पुस्तिका निर्माता) — copy.html ===== */
-const CMV='20261216i';
+const CMV='20261216j';
 const cmPh=s=>s.pid?`https://drive.google.com/thumbnail?id=${s.pid}&sz=w400`:(s.ph||s.pt||'');
 function cmOpen(){if(!D)return toast('पहले संस्थान खोलें');let o=document.getElementById('cmov');
 if(!o){o=document.createElement('div');o.id='cmov';o.style.cssText='position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column';
-o.innerHTML='<div style="background:var(--pri);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:3px solid var(--acc)"><b>📄 उत्तर पुस्तिका</b><span><button class="s" style="background:#fff;color:var(--pri)" onclick="cmSolo()">↗ अलग टैब</button> <button class="s" style="background:#fff;color:var(--pri)" onclick="cmClose()">← वापस</button></span></div><iframe id="cmfr" style="flex:1;border:0;width:100%;background:#fff"></iframe>';
+o.innerHTML='<div style="background:var(--pri);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:3px solid var(--acc)"><b>📄 उत्तर पुस्तिका</b><span><button class="s" style="background:#fff;color:var(--pri)" onclick="cmClose()">← वापस</button></span></div><iframe id="cmfr" style="flex:1;border:0;width:100%;background:#fff"></iframe>';
 document.body.appendChild(o);const f=o.querySelector('iframe');f.onload=cmFill;f.src='copy.html?emb=1&v='+CMV}
 else{o.style.display='flex';cmFill()}document.body.style.overflow='hidden'}
 function cmFill(){try{const w=document.getElementById('cmfr').contentWindow;if(!w||!w.smSync)return;
